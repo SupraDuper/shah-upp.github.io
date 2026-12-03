@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ООО "Шахунское УПП" | Каталог продукции</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --accent: #2b6cb0;
+            --text-dark: #2d3748;
+            --text-light: #4a5568;
+            --success: #38a169;
+            --danger: #e53e3e;
+            
+            /* Стили для стекла */
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.7);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --glass-blur: blur(16px) saturate(180%);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        
+        /* Красивый градиентный фон для всего сайта */
+        body { 
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            background-attachment: fixed;
+            color: var(--text-dark); 
+            line-height: 1.6; 
+            min-height: 100vh;
+        }
+        
+        /* --- Шапка (Стекло) --- */
+        header { 
+            background: rgba(255, 255, 255, 0.65); 
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky; top: 0; z-index: 100; 
+        }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 20px; }
+        .nav { display: flex; justify-content: space-between; align-items: center; height: 80px; gap: 20px;}
+        .logo { font-size: 1.2rem; font-weight: 700; color: var(--primary); line-height: 1.2; text-decoration: none; white-space: nowrap;}
+        .logo span { display: block; font-size: 0.8rem; font-weight: 400; color: var(--text-light); }
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; transition: color 0.3s; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--accent); }
+        
+        /* Кнопки (Стекло) */
+        .btn { 
+            padding: 10px 20px; 
+            background: rgba(43, 108, 176, 0.85); 
+            color: white; border: 1px solid rgba(255,255,255,0.3); 
+            border-radius: 8px; font-weight: 600; cursor: pointer; 
+            transition: all 0.3s; text-decoration: none; display: inline-block; 
+            font-size: 0.95rem; text-align: center; 
+            box-shadow: 0 4px 15px rgba(43, 108, 176, 0.3);
+            backdrop-filter: blur(4px);
+        }
+        .btn:hover { background: rgba(26, 54, 93, 0.95); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(43, 108, 176, 0.4); }
+        .btn-outline { background: rgba(255, 255, 255, 0.3); color: var(--primary); border: 1px solid var(--glass-border); box-shadow: none;}
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.6); color: var(--primary); transform: translateY(-2px);}
+        .btn-cart { background: rgba(45, 55, 72, 0.9); position: relative; display: flex; align-items: center; gap: 8px; white-space: nowrap;}
+        .btn-cart:hover { background: rgba(26, 32, 44, 1); }
+        .cart-count { background: var(--danger); color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; }
+
+        /* --- Главный экран --- */
+        .hero { padding: 80px 0 60px; text-align: center; }
+        .hero h1 { font-size: 3rem; color: var(--primary); margin-bottom: 20px; line-height: 1.1; text-shadow: 0 2px 10px rgba(255,255,255,0.5);}
+        .hero p { font-size: 1.2rem; color: var(--text-dark); max-width: 700px; margin: 0 auto 40px; font-weight: 500;}
+
+        /* --- Панель управления (Стекло) --- */
+        .catalog-controls { 
+            background: var(--glass-bg); 
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 20px; border-radius: 16px; 
+            margin-bottom: 40px; position: sticky; top: 90px; z-index: 90;
+        }
+        
+        .search-box { display: flex; width: 100%; max-width: 600px; margin: 0 auto 20px; position: relative; }
+        .search-box input { 
+            width: 100%; padding: 14px 20px; 
+            background: rgba(255,255,255,0.7); 
+            border: 1px solid var(--glass-border); 
+            border-radius: 30px; font-size: 1rem; transition: all 0.3s; outline: none; 
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .search-box input:focus { background: rgba(255,255,255,0.95); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(43,108,176,0.2); }
+        
+        .filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .filter-btn { 
+            background: rgba(255, 255, 255, 0.4); 
+            border: 1px solid var(--glass-border); 
+            padding: 8px 16px; border-radius: 20px; cursor: pointer; 
+            font-weight: 500; transition: all 0.3s; font-size: 0.9rem; color: var(--text-dark); 
+            backdrop-filter: blur(4px);
+        }
+        .filter-btn:hover { background: rgba(255, 255, 255, 0.8); border-color: var(--accent); color: var(--accent); transform: translateY(-1px);}
+        .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); box-shadow: 0 4px 10px rgba(43,108,176,0.3); }
+        .filter-btn.sale-btn { background: rgba(229, 62, 62, 0.15); color: var(--danger); border-color: rgba(229, 62, 62, 0.3); }
+        .filter-btn.sale-btn.active { background: var(--danger); color: white; border-color: var(--danger); box-shadow: 0 4px 10px rgba(229, 62, 62, 0.3);}
+
+        /* --- Сетка товаров (Стекло) --- */
+        .catalog { padding: 0 0 80px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        
+        .card { 
+            background: var(--glass-bg); 
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 25px; border-radius: 16px; 
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s; 
+            display: flex; flex-direction: column; position: relative; 
+        }
+        .card:hover { 
+            transform: translateY(-5px); 
+            background: rgba(255, 255, 255, 0.75); 
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.25);
+        }
+        
+        /* Метка распродажи */
+        .badge-sale { 
+            position: absolute; top: -12px; right: 15px; 
+            background: linear-gradient(135deg, #fc8181 0%, #e53e3e 100%); 
+            color: white; padding: 4px 12px; border-radius: 12px; 
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase; 
+            box-shadow: 0 4px 10px rgba(229, 62, 62, 0.4); border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .card h3 { margin-bottom: 10px; color: var(--primary); font-size: 1.05rem; line-height: 1.4; flex-grow: 1;}
+        .card-meta { font-size: 0.85rem; color: var(--text-light); margin-bottom: 15px; display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(0,0,0,0.1); padding-bottom: 10px;}
+        
+        /* Блок с ценой */
+        .price-hidden { 
+            font-size: 0.85rem; color: var(--danger); 
+            background: rgba(255, 245, 245, 0.7); padding: 10px; 
+            border-radius: 8px; margin-bottom: 15px; cursor: pointer; 
+            text-align: center; border: 1px solid rgba(229, 62, 62, 0.2); font-weight: 600;
+        }
+        .price-visible { display: none; margin-bottom: 15px; }
+        .price-main { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+        .price-wholesale { font-size: 0.8rem; color: var(--text-light); margin-top: 6px; background: rgba(255,255,255,0.5); padding: 6px 10px; border-radius: 6px; display: inline-block;}
+        
+        /* Режим авторизации */
+        body.auth-mode .price-hidden { display: none; }
+        body.auth-mode .price-visible { display: block; }
+        body.auth-mode .btn-auth-text { display: none; }
+        body.auth-mode .btn-logout-text { display: inline; }
+        .btn-logout-text { display: none; }
+
+        .btn-add { 
+            width: 100%; padding: 10px; 
+            background: rgba(255,255,255,0.6); 
+            border: 1px solid var(--accent); 
+            color: var(--accent); border-radius: 8px; font-weight: 600; cursor: pointer; 
+            transition: all 0.3s; 
+        }
+        .btn-add:hover { background: var(--accent); color: white; box-shadow: 0 4px 12px rgba(43,108,176,0.3);}
+
+        /* --- О компании и Контакты (Стекло) --- */
+        .about { 
+            background: linear-gradient(135deg, rgba(26, 54, 93, 0.85) 0%, rgba(43, 108, 176, 0.85) 100%); 
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            color: white; padding: 80px 0; 
+        }
+        .about-content { display: flex; align-items: center; gap: 50px; }
+        .about-text h2 { font-size: 2.2rem; margin-bottom: 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.2);}
+        .about-text p { font-size: 1.1rem; opacity: 0.95; margin-bottom: 15px; }
+        .about-badge { 
+            background: rgba(255,255,255,0.15); 
+            padding: 30px; border-radius: 16px; text-align: center; min-width: 250px; 
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .about-badge p { font-size: 1.2rem; margin-bottom: 5px; }
+        .about-badge span { font-size: 3.5rem; font-weight: 700; color: #90cdf4; line-height: 1;}
+
+        .contacts-section { padding: 80px 0; }
+        .contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        
+        .contact-info { 
+            background: var(--glass-bg); 
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 30px; border-radius: 16px;
+        }
+        .contact-info h3 { font-size: 1.5rem; color: var(--primary); margin-bottom: 20px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 10px;}
+        .contact-info p { margin-bottom: 15px; color: var(--text-dark); display: flex; align-items: flex-start; gap: 10px; font-size: 0.95rem;}
+        .contact-info strong { color: var(--primary); }
+        
+        .contact-form { 
+            background: var(--glass-bg); 
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 30px; border-radius: 16px; position: relative; 
+        }
+        .contact-form h3 { margin-bottom: 20px; color: var(--primary); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 0.9rem; font-weight: 600; color: var(--primary); }
+        .form-group input, .form-group textarea { 
+            width: 100%; padding: 12px; 
+            background: rgba(255,255,255,0.8);
+            border: 1px solid rgba(0,0,0,0.1); 
+            border-radius: 8px; font-family: inherit; font-size: 1rem; transition: all 0.3s; 
+        }
+        .form-group input:focus, .form-group textarea:focus { outline: none; background: white; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(43,108,176,0.2);}
+        .form-submit { width: 100%; margin-top: 10px; padding: 14px; font-size: 1.05rem; }
+        .form-success { display: none; text-align: center; padding: 40px 20px; }
+        .form-success h3 { color: var(--success); margin-bottom: 10px; }
+
+        /* --- Футер --- */
+        footer { 
+            background: rgba(26, 32, 44, 0.85); 
+            backdrop-filter: blur(10px);
+            color: #a0aec0; padding: 30px 0; font-size: 0.9rem; 
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer-bottom { text-align: center; }
+
+        /* --- Модальные окна (Стекло) --- */
+        .modal-overlay { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.4); 
+            backdrop-filter: blur(8px); /* Сильное размытие фона */
+            display: none; justify-content: center; align-items: center; z-index: 1000; 
+        }
+        .modal-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .modal { 
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(25px) saturate(200%);
+            border: 1px solid rgba(255,255,255,0.8);
+            padding: 40px; border-radius: 20px; 
+            width: 100%; max-width: 400px; position: relative; 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); 
+            max-height: 90vh; overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .modal-wide { max-width: 600px; }
+        .close-btn { position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.05); border: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; color: var(--text-light); transition: all 0.2s;}
+        .close-btn:hover { background: rgba(0,0,0,0.1); color: var(--danger); }
+        .modal h2 { margin-bottom: 10px; color: var(--primary); font-size: 1.5rem; }
+        .modal p { color: var(--text-dark); font-size: 0.9rem; margin-bottom: 20px; }
+        .modal .btn { width: 100%; margin-top: 10px; }
+
+        /* Корзина */
+        .cart-items { margin-bottom: 20px; max-height: 40vh; overflow-y: auto; padding-right: 5px;}
+        .cart-items::-webkit-scrollbar { width: 6px; }
+        .cart-items::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 3px; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.08); gap: 10px;}
+        .cart-item-name { font-size: 0.95rem; font-weight: 600; line-height: 1.2; color: var(--primary);}
+        .cart-item-price { font-weight: 700; color: var(--primary); white-space: nowrap;}
+        .cart-item-remove { background: rgba(229, 62, 62, 0.1); border: none; color: var(--danger); cursor: pointer; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: all 0.2s;}
+        .cart-item-remove:hover { background: var(--danger); color: white;}
+        .cart-total { display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; padding-top: 15px; border-top: 2px solid var(--primary); color: var(--primary); }
+        .empty-cart { text-align: center; color: var(--text-light); padding: 30px 0; font-weight: 500;}
+
+        .toast { 
+            position: fixed; bottom: 20px; right: 20px; 
+            background: rgba(26, 54, 93, 0.9); 
+            backdrop-filter: blur(8px);
+            color: white; padding: 15px 25px; border-radius: 12px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3); 
+            transform: translateY(100px); opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+            z-index: 2000; font-weight: 500; border: 1px solid rgba(255,255,255,0.2);
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* Адаптив */
+        @media (max-width: 900px) {
+            .contacts-grid { grid-template-columns: 1fr; }
+            .about-content { flex-direction: column; text-align: center; }
+            .about-badge { width: 100%; }
+            .nav-links { display: none; }
+            .catalog-controls { position: static; margin-bottom: 20px; padding: 15px;}
+            .hero h1 { font-size: 2rem; }
+            .nav-actions { display: flex; gap: 10px; }
+            .btn { padding: 8px 12px; font-size: 0.85rem; }
+            .logo { font-size: 1rem;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container nav">
+            <a href="#" class="logo">
+                ООО "Шахунское УПП"
+                <span>Производство с 1947 года</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#catalog">Каталог</a>
+                <a href="#about">О предприятии</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn btn-cart" onclick="openModal('cartModal')">
+                    <span>Корзина</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="btn btn-outline" id="authBtn" onclick="toggleAuth()">
+                    <span class="btn-auth-text">Вход</span>
+                    <span class="btn-logout-text">Выход</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="container">
+            <h1>Надежная продукция<br>для промышленности и быта</h1>
+            <p>Более 150 наименований: от щеток и фильтроэлементов до изделий из пластмассы и детских санок.</p>
+            <a href="#catalog" class="btn" style="font-size: 1.1rem; padding: 15px 40px; border-radius: 30px;">Перейти в каталог</a>
+        </div>
+    </section>
+
+    <!-- Каталог -->
+    <section id="catalog" class="catalog container">
+        
+        <!-- Панель поиска и фильтров -->
+        <div class="catalog-controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Поиск по названию (например: колпачок, ерш, фильтр)..." oninput="renderProducts()">
+            </div>
+            <div class="filters" id="filterButtons">
+                <button class="filter-btn active" onclick="setCategory('all', this)">Все товары</button>
+                <button class="filter-btn sale-btn" onclick="setCategory('sale', this)">🔥 Распродажа</button>
+                <button class="filter-btn" onclick="setCategory('brushes', this)">Щетки и ерши</button>
+                <button class="filter-btn" onclick="setCategory('filters', this)">Фильтроэлементы</button>
+                <button class="filter-btn" onclick="setCategory('plastic', this)">Пластмасса</button>
+                <button class="filter-btn" onclick="setCategory('metal', this)">Металл</button>
+                <button class="filter-btn" onclick="setCategory('wood', this)">Дерево</button>
+                <button class="filter-btn" onclick="setCategory('misc', this)">Прочее</button>
+            </div>
+        </div>
+
+        <!-- Сетка товаров (наполняется JS) -->
+        <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- О компании -->
+    <section id="about" class="about">
+        <div class="container about-content">
+            <div class="about-text">
+                <h2>Больше, чем производство</h2>
+                <p>ООО «Шахунское УПП» — это не просто завод. Наша главная миссия — создание рабочих мест для людей с ограниченными возможностями здоровья.</p>
+                <p>Мы гордимся тем, что наши сотрудники могут реализовать свой потенциал, создавая качественную продукцию для всей России.</p>
+            </div>
+            <div class="about-badge">
+                <p>Мы работаем с</p>
+                <span>1947</span>
+                <p>года</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты и Форма -->
+    <section id="contacts" class="contacts-section container">
+        <h2 class="section-title" style="text-align:center; font-size:2.2rem; color:var(--primary); margin-bottom:40px; text-shadow: 0 2px 4px rgba(255,255,255,0.5);">Контакты и заявки</h2>
+        <div class="contacts-grid">
+            <div class="contact-info">
+                <h3>Реквизиты предприятия</h3>
+                <p>📍 <span><strong>Адрес:</strong><br>606910, Нижегородская обл.,<br>г. Шахунья, ул. Комсомольская, д. 70</span></p>
+                <p>📞 <span><strong>Телефоны:</strong><br>(83152) 2-44-77<br>(83152) 2-40-15<br>(83152) 2-40-06</span></p>
+                <p>✉️ <span><strong>Email:</strong><br>ypp-shax@mail.ru<br>irina.syumak@mail.ru</span></p>
+                <p>💼 <span><strong>Режим работы:</strong><br>Пн-Пт: с 8:00 до 17:00</span></p>
+            </div>
+            
+            <div class="contact-form">
+                <div id="formWrapper">
+                    <h3>Оставить заявку</h3>
+                    <form action="https://formspree.io/f/xaejwwvw" method="POST" onsubmit="submitForm(event)">
+                        <div class="form-group">
+                            <label>Ваше имя или организация</label>
+                            <input type="text" placeholder="ООО 'Ромашка'" required>
+                        </div>
+                        <div class="form-group">
+    <label>Email</label>
+    <input type="email" name="email" placeholder="mail@company.ru" required>
+</div>
+<div class="form-group">
+    <label>Телефон</label>
+    <input type="tel" name="phone" placeholder="+7 (___) ___-__-__">
+</div>
+                        <div class="form-group">
+                            <label>Комментарий</label>
+                            <textarea placeholder="Нужен прайс-лист на фильтроэлементы..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn form-submit">Отправить запрос</button>
+                    </form>
+                </div>
+                <div class="form-success" id="formSuccess">
+                    <h3>✅ Заявка отправлена!</h3>
+                    <p>Спасибо за обращение. Наш менеджер свяжется с вами в ближайшее время.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                © 2026 ООО "Шахунское УПП". Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО: АВТОРИЗАЦИЯ -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal">
+            <button class="close-btn" onclick="closeModal('authModal')">&times;</button>
+            <h2>Вход для партнеров</h2>
+            <p>Авторизуйтесь, чтобы увидеть цены и условия оптовых скидок.</p>
+            <form onsubmit="event.preventDefault(); loginUser();">
+                <div class="form-group">
+                    <label>Логин или Email</label>
+                    <input type="text" placeholder="partner@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn">Войти в каталог</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: КОРЗИНА -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal modal-wide">
+            <button class="close-btn" onclick="closeModal('cartModal')">&times;</button>
+            <h2>Ваша заявка</h2>
+            <p>Проверьте список товаров перед оформлением.</p>
+            
+            <div class="cart-items" id="cartItemsContainer">
+                <div class="empty-cart">Корзина пуста</div>
+            </div>
+            
+            <div class="cart-total" id="cartTotalContainer" style="display: none;">
+                <span>Итого:</span>
+                <span id="cartTotalPrice">0 ₽</span>
+            </div>
+            
+            <button class="btn" onclick="checkoutCart()" id="checkoutBtn" style="display: none;">Оформить заявку</button>
+        </div>
+    </div>
+
+    <!-- Уведомление -->
+    <div class="toast" id="toast">Товар добавлен в корзину</div>
+
+    <!-- СКРИПТЫ -->
+    <script>
+        // ==========================================
+        // 1. БАЗА ДАННЫХ ТОВАРОВ (Извлечено из XLS)
+        // ==========================================
+        const products = [
+            // --- Дерево ---
+            { id: 1, cat: 'wood', name: 'Платформа к лопатам ЛФ1.00.000 381,25х381,25 мм', pack: 10, unit: 'шт', price: 283, d3: 3000, d5: 6000 },
+            { id: 2, cat: 'wood', name: 'Черенок 40 мм с болтом и гайкой', pack: 10, unit: 'шт', price: 139, d3: 3000, d5: 6000 },
+            { id: 3, cat: 'wood', name: 'Швабра для мытья полов', pack: 10, unit: 'шт', price: 102, d3: 3000, d5: 6000 },
+            
+            // --- Пластмасса (Основной прайс) ---
+            { id: 4, cat: 'plastic', name: 'Заглушка к детской кроватке ЗКД.1.00', pack: 5000, unit: 'шт', price: 3.75, d3: 20000, d5: 40000 },
+            { id: 5, cat: 'plastic', name: 'Колпачок полиэтиленовый К-5 шаг 6,0', pack: 2000, unit: 'шт', price: 11.75, d3: 20000, d5: 40000 },
+            { id: 6, cat: 'plastic', name: 'Колпачок полиэтиленовый К-6', pack: 500, unit: 'шт', price: 18.5, d3: 10000, d5: 30000 },
+            { id: 7, cat: 'plastic', name: 'Колпачок полиэтиленовый К-7', pack: 500, unit: 'шт', price: 16.45, d3: 10000, d5: 30000 },
+            { id: 8, cat: 'plastic', name: 'Колпачок полиэтиленовый К-9', pack: 500, unit: 'шт', price: 23.1, d3: 10000, d5: 30000 },
+            { id: 9, cat: 'plastic', name: 'Колпачок полиэтиленовый КП-12', pack: 2500, unit: 'шт', price: 10.5, d3: 10000, d5: 20000 },
+            { id: 10, cat: 'plastic', name: 'Колпачок полиэтиленовый КП-22', pack: 500, unit: 'шт', price: 17.95, d3: 40000, d5: 50000 },
+            { id: 11, cat: 'plastic', name: 'Колпачок полиэтиленовый КП.16', pack: 3000, unit: 'шт', price: 9.85, d3: 10000, d5: 30000 },
+            { id: 12, cat: 'plastic', name: 'Прокладка уплотняющая 10х6,5 мм (прессформа 24 кратная, ВЛМ)', pack: 5000, unit: 'шт', price: 2.45, d3: 500000, d5: 700000 },
+            { id: 13, cat: 'plastic', name: 'Шарик ПШ1.00', pack: 5000, unit: 'шт', price: 1.69, d3: 70000, d5: 150000 },
+            
+            // --- Пластмасса (Прочие товары) ---
+            { id: 14, cat: 'plastic', name: 'Втулка ВКД.06.000', pack: 0, unit: 'шт', price: 2.21, d3: 0, d5: 0 },
+            { id: 15, cat: 'plastic', name: 'Втулка ВУ№18', pack: 0, unit: 'шт', price: 3.15, d3: 0, d5: 0 },
+            { id: 16, cat: 'plastic', name: 'Втулка ВУ00', pack: 0, unit: 'шт', price: 3.63, d3: 0, d5: 0 },
+            { id: 17, cat: 'plastic', name: 'Втулка ВУ01', pack: 0, unit: 'шт', price: 3.63, d3: 0, d5: 0 },
+            { id: 18, cat: 'plastic', name: 'Замок (левый) для дет.кров ЗДКЛ.01', pack: 0, unit: 'шт', price: 15.24, d3: 0, d5: 0 },
+            { id: 19, cat: 'plastic', name: 'Замок (правый) для дет.кров ЗДКП.01', pack: 0, unit: 'шт', price: 15.24, d3: 0, d5: 0 },
+            { id: 20, cat: 'plastic', name: 'Колпачок d=20 H=58', pack: 0, unit: 'шт', price: 7.99, d3: 0, d5: 0 },
+            { id: 21, cat: 'plastic', name: 'Колпачок d=22 H=58', pack: 0, unit: 'шт', price: 7.99, d3: 0, d5: 0 },
+            { id: 22, cat: 'plastic', name: 'Комплект для щетки ЩП.90.', pack: 0, unit: 'шт', price: 27.5, d3: 0, d5: 0 },
+            { id: 23, cat: 'plastic', name: 'КР 70', pack: 0, unit: 'шт', price: 16.1, d3: 0, d5: 0 },
+            { id: 24, cat: 'plastic', name: 'КР 60', pack: 0, unit: 'шт', price: 11.6, d3: 0, d5: 0 },
+            { id: 25, cat: 'plastic', name: 'КР 50', pack: 0, unit: 'шт', price: 9.25, d3: 0, d5: 0 },
+            { id: 26, cat: 'plastic', name: 'КР 40', pack: 0, unit: 'шт', price: 9, d3: 0, d5: 0 },
+            { id: 27, cat: 'plastic', name: 'КР 35', pack: 0, unit: 'шт', price: 7.3, d3: 0, d5: 0 },
+            { id: 28, cat: 'plastic', name: 'КР 25', pack: 0, unit: 'шт', price: 5.5, d3: 0, d5: 0 },
+            { id: 29, cat: 'plastic', name: 'Комплект деталей для кроватки детской КД.Т.00(125) без винта', pack: 0, unit: 'шт', price: 87, d3: 0, d5: 0 },
+            { id: 30, cat: 'plastic', name: 'Комплект деталей для кроватки детской КД.Т.00(157) без винта', pack: 0, unit: 'шт', price: 87, d3: 0, d5: 0 },
+            { id: 31, cat: 'plastic', name: 'Комплект качающего устройства (без подшипников)', pack: 0, unit: 'шт', price: 166, d3: 0, d5: 0 },
+            { id: 32, cat: 'plastic', name: 'Комплект качающего устройства', pack: 0, unit: 'шт', price: 199, d3: 0, d5: 0 },
+            { id: 33, cat: 'plastic', name: 'Кронштейн ГПС-96.0054.0016 (покрытие цинкованием)', pack: 0, unit: 'шт', price: 39, d3: 0, d5: 0 },
+            { id: 34, cat: 'plastic', name: 'Кронштейн U-образный КU.02.', pack: 0, unit: 'шт', price: 41, d3: 0, d5: 0 },
+            { id: 35, cat: 'plastic', name: 'Ручка для ерша', pack: 0, unit: 'шт', price: 9.65, d3: 0, d5: 0 },
+
+            // --- Металл ---
+            { id: 36, cat: 'metal', name: 'Держатель металлический ДМ.1.00. (к щеткам)', pack: 50, unit: 'шт', price: 69, d3: 3000, d5: 6000 },
+            { id: 37, cat: 'metal', name: 'Уголок детской кроватки УМКД 3.00', pack: 700, unit: 'шт', price: 13, d3: 30000, d5: 50000 },
+            { id: 38, cat: 'metal', name: 'Проушина накладная ПН.2.00 (без покрытия)', pack: 500, unit: 'шт', price: 22.2, d3: 3000, d5: 5000 },
+            { id: 39, cat: 'metal', name: 'Проушина накладная ПН.2.00 (с цинковым покрытием)', pack: 500, unit: 'шт', price: 23.8, d3: 3000, d5: 5000 },
+            { id: 40, cat: 'metal', name: 'Скребок-щетка металлический СЩМ.1.00.000', pack: 50, unit: 'шт', price: 155, d3: 3000, d5: 6000 },
+            { id: 41, cat: 'metal', name: 'Фиксатор Ф2.00. (детская кровать)', pack: 1000, unit: 'шт', price: 17.4, d3: 20000, d5: 40000 },
+            { id: 42, cat: 'metal', name: 'Скоба направляющая', pack: 0, unit: 'шт', price: 4.2, d3: 0, d5: 0 },
+            { id: 43, cat: 'metal', name: 'Шайба для лопаты', pack: 0, unit: 'шт', price: 1.24, d3: 0, d5: 0 },
+
+            // --- Щетки и ерши (Основной) ---
+            { id: 44, cat: 'brushes', name: 'Ерш для мытья пробирок ЕП.01.000', pack: 1000, unit: 'шт', price: 89.1, d3: 2000, d5: 5000 },
+            { id: 45, cat: 'brushes', name: 'Ерш ЕА.01.000', pack: 40, unit: 'шт', price: 80, d3: 2000, d5: 5000 },
+            { id: 46, cat: 'brushes', name: 'Ерш для мытья бутылей ЕБ.01', pack: 50, unit: 'шт', price: 111, d3: 2000, d5: 5000 },
+            { id: 47, cat: 'brushes', name: 'Ерш для септика ЕС1.950.120.50.', pack: 15, unit: 'шт', price: 103, d3: 2000, d5: 5000 },
+            { id: 48, cat: 'brushes', name: 'Ерш для септика ЕС3.1200.120.100.', pack: 10, unit: 'шт', price: 121, d3: 2000, d5: 5000 },
+            { id: 49, cat: 'brushes', name: 'Ерш для септика ЕС4.1000.850.120.130', pack: 15, unit: 'шт', price: 126, d3: 2000, d5: 5000 },
+            { id: 50, cat: 'brushes', name: 'Ерш для чистки вала ЕЧ1.00.(ПП)', pack: 0, unit: 'шт', price: 35, d3: 2000, d5: 5000 },
+            { id: 51, cat: 'brushes', name: 'Ерш для чистки коллектора ДПР.7', pack: 100, unit: 'шт', price: 28, d3: 2000, d5: 5000 },
+            { id: 52, cat: 'brushes', name: 'Ерш для чистки молокопровода ДФ.0070', pack: 50, unit: 'шт', price: 57, d3: 2000, d5: 5000 },
+            { id: 53, cat: 'brushes', name: 'Ерш для чистки молокопровода УДГ12.', pack: 150, unit: 'шт', price: 53.2, d3: 2000, d5: 5000 },
+            { id: 54, cat: 'brushes', name: 'Ерш для чистки молочных патрубков ДПР.9', pack: 250, unit: 'шт', price: 29.9, d3: 2000, d5: 5000 },
+            { id: 55, cat: 'brushes', name: 'Ерш для чистки молочных патрубков 400х2.125х30 мм ДПР9.1', pack: 200, unit: 'шт', price: 25, d3: 2000, d5: 5000 },
+            { id: 56, cat: 'brushes', name: 'Ерш для чистки молочных шлангов ДПР.10', pack: 250, unit: 'шт', price: 38.8, d3: 2000, d5: 5000 },
+            { id: 57, cat: 'brushes', name: 'Ерш для чистки молочных шлангов 1300х90.2х90 мм ДПР10.1', pack: 200, unit: 'шт', price: 48.4, d3: 2000, d5: 5000 },
+            { id: 58, cat: 'brushes', name: 'Ерш для чистки сосковой резины ДПР.8', pack: 200, unit: 'шт', price: 29.5, d3: 2000, d5: 5000 },
+            { id: 59, cat: 'brushes', name: 'Ерш для чистки молокопровода ЕМ.500.300.60', pack: 50, unit: 'шт', price: 63, d3: 2000, d5: 5000 },
+            { id: 60, cat: 'brushes', name: 'Ерш посудный ЕПХ.1', pack: 800, unit: 'шт', price: 102.1, d3: 2000, d5: 5000 },
+            { id: 61, cat: 'brushes', name: 'Ерш пробирочный с пластмассовой ручкой ЕПР.02.000', pack: 50, unit: 'шт', price: 106.6, d3: 2000, d5: 5000 },
+            { id: 62, cat: 'brushes', name: 'Ерш пробирочный из натуральной щетины ЕПНЩ.01.000', pack: 50, unit: 'шт', price: 145, d3: 2000, d5: 5000 },
+            { id: 63, cat: 'brushes', name: 'Ерш радиаторный ЕР.01.00.000', pack: 100, unit: 'шт', price: 41, d3: 2000, d5: 5000 },
+            { id: 64, cat: 'brushes', name: 'Ерш унитазный ЕУХ.01.', pack: 100, unit: 'шт', price: 153.4, d3: 2000, d5: 5000 },
+            { id: 65, cat: 'brushes', name: 'Ерш унитазный с деревянной ручкой', pack: 70, unit: 'шт', price: 145.8, d3: 2000, d5: 5000 },
+            { id: 66, cat: 'brushes', name: 'Ерш хозяйственный (для мытья бутылок) ЕХБ.05.00', pack: 170, unit: 'шт', price: 87.6, d3: 2000, d5: 5000 },
+            { id: 67, cat: 'brushes', name: 'Ерш бутылочный с пластмассовой ручкой ЕБР.02.000', pack: 170, unit: 'шт', price: 61, d3: 2000, d5: 5000 },
+            { id: 68, cat: 'brushes', name: 'Ерш хозяйственный для мытья молокопровода ЕМ.60.2 (L-1000 мм)', pack: 50, unit: 'шт', price: 141, d3: 2000, d5: 5000 },
+            { id: 69, cat: 'brushes', name: 'Ерш хозяйственный для мытья молокопровода ЕМ.60.3 (L-1500 мм)', pack: 50, unit: 'шт', price: 161, d3: 2000, d5: 5000 },
+            { id: 70, cat: 'brushes', name: 'Ершик для мытья бутылок 1л ЕБ.435.50.170.', pack: 24, unit: 'шт', price: 52, d3: 2000, d5: 5000 },
+            { id: 71, cat: 'brushes', name: 'Ершик для мытья бутылок 1л ЕБ.435.50.170(ПА)', pack: 24, unit: 'шт', price: 64, d3: 2000, d5: 5000 },
+            { id: 72, cat: 'brushes', name: 'Черенок ЧШП.24,5 без резьбы', pack: 50, unit: 'шт', price: 74, d3: 3000, d5: 5000 },
+            { id: 73, cat: 'brushes', name: 'Черенок ЧШП.24,5 конус', pack: 50, unit: 'шт', price: 77, d3: 3000, d5: 5000 },
+            { id: 74, cat: 'brushes', name: 'Черенок ЧШП.24,5 конус с рез.', pack: 50, unit: 'шт', price: 86, d3: 3000, d5: 5000 },
+            { id: 75, cat: 'brushes', name: 'Черенок ЧШП.24,5 с рез.', pack: 50, unit: 'шт', price: 82, d3: 3000, d5: 5000 },
+            { id: 76, cat: 'brushes', name: 'Щетка д/п ЩПМК 500.98К.Пр машинной кустопосадки', pack: 20, unit: 'шт', price: 217, d3: 3000, d5: 5000 },
+            { id: 77, cat: 'brushes', name: 'Щетка половая, комб-ная, удл., разб. ЩПРВ.3Р.54К (с резьбой)', pack: 60, unit: 'шт', price: 166, d3: 3000, d5: 5000 },
+            { id: 78, cat: 'brushes', name: 'Щетка половая, комбин-я, удл., разб. ЩПРВ.3Р.54К (без резьбы)', pack: 60, unit: 'шт', price: 166, d3: 3000, d5: 5000 },
+            { id: 79, cat: 'brushes', name: 'Щетка половая (ПЭТ 0,27), комб, разб. ЩПВР.2.3р.54к', pack: 60, unit: 'шт', price: 166, d3: 3000, d5: 5000 },
+            { id: 80, cat: 'brushes', name: 'Щетка-сметка с круглой ручкой М.ЩСКР.360.3Р.28К.00', pack: 150, unit: 'шт', price: 62, d3: 3000, d5: 5000 },
+            { id: 81, cat: 'brushes', name: 'Щетка-сметка на деревянной колодке ЩС4.3Р.28К', pack: 150, unit: 'шт', price: 122, d3: 3000, d5: 5000 },
+            
+            // --- Щетки и ерши (Прочие) ---
+            { id: 82, cat: 'brushes', name: 'Ершик для мытья бутылок 1л SV3847', pack: 0, unit: 'шт', price: 33.1, d3: 0, d5: 0 },
+            { id: 83, cat: 'brushes', name: 'Ершик для мытья бутылок 1л SC3847-АШ', pack: 0, unit: 'шт', price: 33.8, d3: 0, d5: 0 },
+            { id: 84, cat: 'brushes', name: 'Ершик для мытья бутылок 1/2л SV3848', pack: 0, unit: 'шт', price: 30.7, d3: 0, d5: 0 },
+            { id: 85, cat: 'brushes', name: 'Ершик для мытья бутылок 1л SС 3847-ТНД', pack: 0, unit: 'шт', price: 35.4, d3: 0, d5: 0 },
+            { id: 86, cat: 'brushes', name: 'Щетка-круг 4.240.(щетина полипропилен)', pack: 0, unit: 'шт', price: 1240, d3: 0, d5: 0 },
+            { id: 87, cat: 'brushes', name: 'Щетка-круг капроновая однорядная, полировальная 23-4235-00', pack: 0, unit: 'шт', price: 690, d3: 0, d5: 0 },
+
+            // --- Фильтроэлементы ---
+            { id: 88, cat: 'filters', name: 'Фильтроэлемент 240-1109165', pack: 24, unit: 'шт', price: 280, d3: 1000, d5: 3000 },
+            { id: 89, cat: 'filters', name: 'Фильтроэлемент 240-1109166-Б', pack: 24, unit: 'шт', price: 246, d3: 1000, d5: 3000 },
+            { id: 90, cat: 'filters', name: 'Фильтроэлемент 240-1109167-Б', pack: 24, unit: 'шт', price: 207, d3: 1000, d5: 3000 },
+            { id: 91, cat: 'filters', name: 'Фильтроэлемент 240-КВ-1 (комплект из 3-х ф/эл.)', pack: 24, unit: 'компл', price: 733, d3: 1000, d5: 3000 },
+            { id: 92, cat: 'filters', name: 'Фильтроэлемент 245-1109165', pack: 150, unit: 'шт', price: 387, d3: 1000, d5: 3000 },
+            { id: 93, cat: 'filters', name: 'Фильтроэлемент 245-1109165-01', pack: 150, unit: 'шт', price: 302, d3: 1000, d5: 3000 },
+            { id: 94, cat: 'filters', name: 'Фильтроэлемент 245-1109165-02', pack: 150, unit: 'шт', price: 255, d3: 1000, d5: 3000 },
+            { id: 95, cat: 'filters', name: 'Фильтроэлемент 245-КВ (комплект из 3-х ф/эл.)', pack: 150, unit: 'компл', price: 944, d3: 1000, d5: 3000 },
+            { id: 96, cat: 'filters', name: 'Фильтроэлемент 375-1109058-А зап.(для очистки воздуха)', pack: 10, unit: 'шт', price: 609, d3: 1000, d5: 3000 },
+            { id: 97, cat: 'filters', name: 'Фильтроэлемент 543-1018323-Б (для очистки воздуха)', pack: 200, unit: 'шт', price: 103, d3: 1000, d5: 3000 },
+            { id: 98, cat: 'filters', name: 'Фильтроэлемент 547А-1101738 (для дренажа)', pack: 10, unit: 'шт', price: 111, d3: 1000, d5: 3000 },
+            { id: 99, cat: 'filters', name: 'Фильтроэлемент Г.94.29.00 (для очистки воздуха)', pack: 68, unit: 'шт', price: 321, d3: 1000, d5: 3000 },
+            { id: 100, cat: 'filters', name: 'Фильтроэлемент Г.94.29.00 зап. (для очистки воздуха)', pack: 68, unit: 'шт', price: 297, d3: 1000, d5: 3000 },
+            { id: 101, cat: 'filters', name: 'Фильтроэлемент Д65-1002294 (для очистки воздуха)', pack: 1000, unit: 'шт', price: 134, d3: 1000, d5: 3000 },
+            { id: 102, cat: 'filters', name: 'Фильтроэлемент Д65-1002294 зап. (для очистки воздуха)', pack: 1000, unit: 'шт', price: 104, d3: 1000, d5: 3000 },
+            { id: 103, cat: 'filters', name: 'Фильтроэлемент ТГМ.5.01.10.108 (для тепловозов)', pack: 15, unit: 'шт', price: 2489, d3: 1000, d5: 3000 },
+
+            // --- Прочее ---
+            { id: 104, cat: 'misc', name: 'Тряпкодержатель с деревянной ручкой ТД.1.00.000', pack: 10, unit: 'шт', price: 152, d3: 3000, d5: 5000 },
+            { id: 105, cat: 'misc', name: 'Тряпкодержатель с деревянной ручкой (240мм) ТД.03.00.000.', pack: 10, unit: 'шт', price: 195, d3: 3000, d5: 5000 },
+
+            // --- РАСПРОДАЖА (Файл 3) ---
+            { id: 106, cat: 'sale', name: 'Воронка В3.1.00', pack: 250, unit: 'шт', price: 6.9, d3: 0, d5: 0 },
+            { id: 107, cat: 'sale', name: 'Движок снегоуборочный ДС-24.00.000', pack: 1, unit: 'шт', price: 713, d3: 0, d5: 0 },
+            { id: 108, cat: 'sale', name: 'Ерш для мытья колб ЕМК.80.00.000', pack: 0, unit: 'шт', price: 12, d3: 0, d5: 0 },
+            { id: 109, cat: 'sale', name: 'Ерш ЕТ.01.000', pack: 70, unit: 'шт', price: 72.6, d3: 0, d5: 0 },
+            { id: 110, cat: 'sale', name: 'Качели детские КД 2.00 (с шариком) без покраски', pack: 1, unit: 'шт', price: 269, d3: 0, d5: 0 },
+            { id: 111, cat: 'sale', name: 'Комплект деталей для кровати детской КД.Т.00 (157) без винта', pack: 50, unit: 'компл', price: 40, d3: 0, d5: 0 },
+            { id: 112, cat: 'sale', name: 'Комплект деталей для кроватки детской КД.10И.00 (750)', pack: 100, unit: 'компл', price: 124, d3: 0, d5: 0 },
+            { id: 113, cat: 'sale', name: 'Кронштейн ГП.000.003', pack: 0, unit: 'шт', price: 14, d3: 0, d5: 0 },
+            { id: 114, cat: 'sale', name: 'Крышка к майонезной банке КМБ.00.000', pack: 1000, unit: 'шт', price: 1.85, d3: 0, d5: 0 },
+            { id: 115, cat: 'sale', name: 'Крышка полиэтиленовая для банок КЗ 1.82.00.000', pack: 500, unit: 'шт', price: 3.75, d3: 0, d5: 0 },
+            { id: 116, cat: 'sale', name: 'Мешок сетчатый из нити капроновой', pack: 50, unit: 'шт', price: 12.65, d3: 0, d5: 0 },
+            { id: 117, cat: 'sale', name: 'Ограничитель подвижной планки ОП.07.000', pack: 1000, unit: 'шт', price: 1.27, d3: 0, d5: 0 },
+            { id: 118, cat: 'sale', name: 'Платформа к лопатам ЛФ 381,25х500х4 мм', pack: 10, unit: 'шт', price: 100, d3: 0, d5: 0 },
+            { id: 119, cat: 'sale', name: 'Проушина П1.1.00', pack: 800, unit: 'шт', price: 5.75, d3: 0, d5: 0 },
+            { id: 120, cat: 'sale', name: 'Санки детские "Паровозик" СДП.2.00', pack: 1, unit: 'шт', price: 600, d3: 0, d5: 0 },
+            { id: 121, cat: 'sale', name: 'Санки детские трубчатые СДТТ.1.00.000 с толкателем', pack: 1, unit: 'шт', price: 550, d3: 0, d5: 0 },
+            { id: 122, cat: 'sale', name: 'Санки детские трубчатые СДТТ.1.00.000 с толкателем (с колесами)', pack: 1, unit: 'шт', price: 590, d3: 0, d5: 0 },
+            { id: 123, cat: 'sale', name: 'Санки детские СД.3.00.000 с толкателем (порошковая окраска)', pack: 1, unit: 'шт', price: 250, d3: 0, d5: 0 },
+            { id: 124, cat: 'sale', name: 'Санки детские "Снежные двойняшки" СДТТ.2.00.000', pack: 1, unit: 'шт', price: 1200, d3: 0, d5: 0 },
+            { id: 125, cat: 'sale', name: 'Угольник УГ 75.01 (под гвоздь)', pack: 1000, unit: 'шт', price: 3.9, d3: 0, d5: 0 },
+            { id: 126, cat: 'sale', name: 'Угольник УГ 75.02 (под шуруп)', pack: 1000, unit: 'шт', price: 3.9, d3: 0, d5: 0 },
+            { id: 127, cat: 'sale', name: 'Угольник УГШ.100 ГОСТ 5091', pack: 750, unit: 'шт', price: 5.5, d3: 0, d5: 0 },
+            { id: 128, cat: 'sale', name: 'Уголок УМ1.00', pack: 1000, unit: 'шт', price: 4.95, d3: 0, d5: 0 },
+            { id: 129, cat: 'sale', name: 'Фильтроэлемент 88.57.437-3 (в двигатель ВТ-100)', pack: 16, unit: 'шт', price: 199.5, d3: 0, d5: 0 },
+            { id: 130, cat: 'sale', name: 'Шайба сферическая ШС.3.00', pack: 20, unit: 'кг', price: 101.9, d3: 0, d5: 0 },
+            { id: 131, cat: 'sale', name: 'Шнур армированный', pack: 500, unit: 'шт', price: 7, d3: 0, d5: 0 },
+            { id: 132, cat: 'sale', name: 'Щетка ЩПМК 280.62К.00 на деревянной колодке', pack: 0, unit: 'шт', price: 53, d3: 0, d5: 0 },
+            { id: 133, cat: 'sale', name: 'Щетка овальная ЩБО.94КР.00.000', pack: 60, unit: 'шт', price: 75, d3: 0, d5: 0 },
+            { id: 134, cat: 'sale', name: 'Щетка палубная ЩПМК.132К.00 с пластм. держателем', pack: 66, unit: 'шт', price: 70.9, d3: 0, d5: 0 },
+            { id: 135, cat: 'sale', name: 'Щетка половая пластмассовая с крышкой ЩПП.240.48К.00', pack: 50, unit: 'шт', price: 123, d3: 0, d5: 0 },
+            { id: 136, cat: 'sale', name: 'Щетка-сыромойка ЩС.48К.00.000', pack: 250, unit: 'шт', price: 74.65, d3: 0, d5: 0 },
+            { id: 137, cat: 'sale', name: 'Щетка металлическая 3-х рядная ЩМДКТ.3Р.19К.00', pack: 300, unit: 'шт', price: 11, d3: 0, d5: 0 }
+        ];
+
+        // ==========================================
+        // 2. ЛОГИКА ОТОБРАЖЕНИЯ И ФИЛЬТРАЦИИ
+        // ==========================================
+        let currentCategory = 'all';
+        let currentSearch = '';
+
+        function setCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderProducts();
+        }
+
+        // Поиск
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            currentSearch = e.target.value.toLowerCase();
+            renderProducts();
+        });
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = ''; // Очищаем
+
+            // Фильтруем массив
+            const filtered = products.filter(p => {
+                const matchCat = (currentCategory === 'all') ? true : (p.cat === currentCategory);
+                const matchSearch = p.name.toLowerCase().includes(currentSearch);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--primary); font-weight:600; font-size: 1.2rem;">По вашему запросу ничего не найдено. Попробуйте изменить фильтры.</div>';
+                return;
+            }
+
+            // Форматирование цены
+            const formatPrice = (num) => new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(num) + ' ₽';
+
+            // Рендер карточек
+            filtered.forEach(p => {
+                const packText = p.pack > 0 ? `Упак: ${p.pack} ${p.unit}` : `Ед: ${p.unit}`;
+                const saleBadge = p.cat === 'sale' ? `<div class="badge-sale">Распродажа</div>` : '';
+                
+                // Оптовые условия
+                let wholesaleHtml = '';
+                if (p.d3 > 0 || p.d5 > 0) {
+                    wholesaleHtml = `
+                        <div class="price-wholesale">
+                            ${p.d3 > 0 ? `от ${p.d3} шт: -3%<br>` : ''}
+                            ${p.d5 > 0 ? `от ${p.d5} шт: -5%` : ''}
+                        </div>
+                    `;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    ${saleBadge}
+                    <h3>${p.name}</h3>
+                    <div class="card-meta">
+                        <span>${packText}</span>
+                        <span>Арт: ${p.id}</span>
+                    </div>
+                    
+                    <div class="price-hidden" onclick="openModal('authModal')">
+                        🔒 Войдите, чтобы увидеть цену
+                    </div>
+                    
+                    <div class="price-visible">
+                        <div class="price-main">${formatPrice(p.price)}</div>
+                        ${wholesaleHtml}
+                    </div>
+
+                    <button class="btn-add" onclick="addToCart(${p.id}, '${p.name.replace(/'/g, "\\'")}', ${p.price})">В корзину</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // 3. ЛОГИКА АВТОРИЗАЦИИ
+        // ==========================================
+        let isAuth = false;
+
+        function toggleAuth() {
+            if (isAuth) {
+                isAuth = false;
+                document.body.classList.remove('auth-mode');
+                showToast('Вы вышли из системы');
+            } else {
+                openModal('authModal');
+            }
+        }
+
+        function loginUser() {
+            isAuth = true;
+            document.body.classList.add('auth-mode');
+            closeModal('authModal');
+            showToast('Вы успешно авторизованы! Цены открыты.');
+        }
+
+        // ==========================================
+        // 4. ЛОГИКА КОРЗИНЫ
+        // ==========================================
+        let cart = [];
+
+        function addToCart(id, name, price) {
+            if(!isAuth) {
+                showToast('Войдите, чтобы добавлять товары в заявку');
+                openModal('authModal');
+                return;
+            }
+            
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ id, name, price, qty: 1 });
+            }
+            
+            updateCartUI();
+            showToast(`"${name}" добавлен в заявку`);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const totalContainer = document.getElementById('cartTotalContainer');
+            const totalPriceEl = document.getElementById('cartTotalPrice');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const countEl = document.getElementById('cartCount');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            countEl.innerText = totalItems;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="empty-cart">Корзина пуста</div>';
+                totalContainer.style.display = 'none';
+                checkoutBtn.style.display = 'none';
+                return;
+            }
+
+            container.innerHTML = '';
+            let totalPrice = 0;
+            const formatPrice = (num) => new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(num) + ' ₽';
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.qty;
+                totalPrice += itemTotal;
+
+                const itemHTML = `
+                    <div class="cart-item">
+                        <div style="flex: 1">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div style="font-size:0.8rem; color:var(--text-light);">${item.qty} шт. x ${formatPrice(item.price)}</div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div class="cart-item-price">${formatPrice(itemTotal)}</div>
+                            <button class="cart-item-remove" onclick="removeFromCart(${index})">&times;</button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += itemHTML;
+            });
+
+            totalPriceEl.innerText = formatPrice(totalPrice);
+            totalContainer.style.display = 'flex';
+            checkoutBtn.style.display = 'block';
+        }
+
+        function checkoutCart() {
+    if (cart.length === 0) return;
+
+    // Спрашиваем контакты, так как их нет в самой корзине
+    const clientName = prompt("Введите ваше имя или название организации:");
+    if (!clientName) return; 
+    
+    const clientPhone = prompt("Введите ваш телефон или Email для связи:");
+    if (!clientPhone) return;
+
+    // Формируем красивый список товаров
+    let orderDetails = "ЗАЯВКА С САЙТА:\n";
+    orderDetails += "Клиент: " + clientName + "\n";
+    orderDetails += "Контакты: " + clientPhone + "\n\n";
+    orderDetails += "СОСТАВ ЗАКАЗА:\n";
+    
+    let totalSum = 0;
+    cart.forEach(item => {
+        orderDetails += `- ${item.name} (${item.qty} шт.)\n`;
+        totalSum += (item.price * item.qty);
+    });
+    orderDetails += "\nПримерная сумма: " + totalSum + " руб.";
+
+    // ЗАМЕНИТЕ ССЫЛКУ НИЖЕ НА ВАШУ ССЫЛКУ ОТ FORMSPREE
+    const formspreeUrl = "https://formspree.io/f/xaejwwvw"; 
+
+    // Отправляем данные
+    fetch(formspreeUrl, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+            "Имя": clientName,
+            "Контакты": clientPhone,
+            "Заказ": orderDetails
+        })
+    }).then(response => {
+        if (response.ok) {
+            alert('Заявка успешно отправлена! Менеджер свяжется с вами.');
+            cart = []; // Очищаем корзину
+            updateCartUI(); // Обновляем интерфейс
+            closeModal('cartModal'); // Закрываем окно
+        } else {
+            alert('Ошибка отправки. Попробуйте еще раз.');
+        }
+    });
+}
+
+        // ==========================================
+        // 5. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+        // ==========================================
+        // Найдите эту функцию в самом низу скрипта и замените её целиком:
+        function submitForm(event) {
+            event.preventDefault(); // Останавливаем перезагрузку страницы
+            const form = event.target;
+            const formData = new FormData(form);
+
+    // Отправляем данные на Formspree
+    fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'Accept': 'application/json'
+        }
+    }).then(response => {
+        if (response.ok) {
+            // Если успешно - скрываем форму и показываем спасибо
+            document.getElementById('formWrapper').style.display = 'none';
+            document.getElementById('formSuccess').style.display = 'block';
+            form.reset(); // Очищаем поля
+        } else {
+            alert("Произошла ошибка при отправке. Попробуйте позвонить нам по телефону.");
+        }
+    });
+}
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Инициализация при загрузке
+        renderProducts();
+    </script>
+</body>
+</html>
